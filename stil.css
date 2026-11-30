@@ -1,0 +1,221 @@
+/* =========================================
+   1. Osnova: važi za celu stranicu.
+   Font i boju nasleđuju svi elementi.
+   ========================================= */
+
+* {
+	box-sizing: border-box;   /* width uključuje padding i border */
+}
+
+body {
+	font-family: "Bebas Nueue", Roboto, sans-serif;
+	font-size: 18px;
+	line-height: 1.5;
+	color: #ffffff;
+	background-color: #F87431;
+	margin: 0;
+	padding: 0 5vw;           /* razmak levo i desno, 5% širine prozora */
+}
+
+a {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+
+/* =========================================
+   2. Zaglavlje (Flexbox)
+   Ime levo, meni desno, u istoj visini.
+   ========================================= */
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 28px 0;
+	position: sticky;         /* zaglavlje ostaje gore dok skrolujete */
+	top: 0;
+	background-color: #F87431;
+	z-index: 10;              /* da bude iznad slika */
+}
+
+.ime {
+	color: #ffffff;
+	font-weight: 500;
+}
+
+/* Potomak: linkovi unutar menija */
+nav a {
+	margin-left: 40px;
+}
+
+/* Pseudo-klasa: link se podvuče kad pređemo mišem */
+nav a:hover,
+.nazad:hover {
+	text-decoration: underline;
+}
+
+
+/* =========================================
+   3. Uvod
+   ========================================= */
+
+#uvod {
+	margin: 18vh 0 80px;      /* 18vh = 18% visine prozora */
+	max-width: 800px;
+}
+
+h1 {
+	font-family: "Bebas Nueue", Roboto, sans-serif;
+	font-weight: 700;
+	font-size: 3.5rem;
+	line-height: 1.05;
+	margin: 0 0 20px;
+}
+
+#uvod p {
+	font-size: 1.4rem;
+	margin: 0;
+}
+
+
+/* =========================================
+   4. Mreža projekata (Grid)
+   ========================================= */
+
+#projekti {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);   /* tri jednake kolone */
+	gap: 60px 24px;                          /* razmak: redovi, kolone */
+}
+
+/* Kartica projekta */
+.projekat img {
+	width: 100%;              /* slika je široka koliko i kolona */
+	aspect-ratio: 5 / 7;      /* sve slike kvadratne */
+	object-fit: cover;        /* slika popuni okvir bez razvlačenja */
+	display: block;
+	transition: opacity 150ms;
+	transform: rotateY(180deg);
+
+}
+
+.projekat h2 {
+	font-size: 18px;
+	font-weight: 500;
+	margin: 14px 0 0;
+}
+
+.projekat p {
+	font-size: 15px;
+	color: #6e6e6e;
+	margin: 2px 0 0;
+}
+
+/* Kad pređemo mišem preko kartice, slika malo izbledi */
+.projekat:hover img {
+	opacity: 0.6;
+	transform: rotateY(180deg);
+}
+
+/* Istaknut projekat: dve kolone i dva reda */
+.istaknut {
+	grid-column: span 1;
+	grid-row: span 1;
+	display: flex;               /* slika i natpis jedno ispod drugog */
+	flex-direction: column;
+}
+
+/* Okvir oko istaknute slike: popuni svu visinu koju
+   određuju dve susedne kartice, i odseci sve što viri */
+.istaknut .slika {
+	height: 0;
+	flex-grow: 1;
+	overflow: hidden;
+}
+
+/* Istaknuta slika popuni okvir (malo se iseče sa strane)
+   i zumirana je 8%, da se ne vide neravne ivice originala */
+.istaknut .slika img {
+	height: 100%;
+	aspect-ratio: auto;
+	transform: scale(1.08);
+}
+
+
+/* =========================================
+   5. Stranica jednog projekta
+   ========================================= */
+
+#detalj {
+	max-width: 760px;
+	margin: 10vh auto 0;      /* auto levo i desno = centrirano */
+}
+
+.nazad {
+	display: inline-block;
+	color: ##00008B;
+	margin-bottom: 40px;
+}
+
+.podnaslov {
+	color: ##00008B;
+	margin: 0 0 40px;
+}
+
+#detalj img {
+	width: 100%;
+	display: block;
+	margin-bottom: 40px;
+}
+
+
+/* =========================================
+   6. Podnožje
+   ========================================= */
+
+footer {
+	margin-top: 140px;
+	padding: 28px 0;
+	border-top: 1px solid #dddddd;
+	font-size: 15px;
+	color: ##6495ED;
+}
+
+footer p {
+	margin: 0;
+}
+
+
+/* =========================================
+   7. Telefon: kad je prozor uži od 700px,
+   jedna kolona i manji naslov.
+   ========================================= */
+
+@media (max-width: 700px) {
+
+	#projekti {
+		grid-template-columns: 1fr;
+	}
+
+	.istaknut {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	.istaknut .slika {
+		height: auto;
+	}
+
+	.istaknut .slika img {
+		aspect-ratio: 5 / 7;
+	}
+
+	h1 {
+		font-size: 2.4rem;
+	}
+
+	nav a {
+		margin-left: 20px;
+	}
+}
